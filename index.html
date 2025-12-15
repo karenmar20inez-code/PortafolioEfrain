@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio - Efrain Madrigal Lozano</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* Scroll suave para toda la página */
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-200">
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        // Extraemos los hooks de la variable global React
+        const { useState, useEffect, useRef } = React;
+
+        // --- Hook para detectar elementos en pantalla (Scroll Reveal) ---
+        const useOnScreen = (options) => {
+            const ref = useRef(null);
+            const [visible, setVisible] = useState(false);
+
+            useEffect(() => {
+                const observer = new IntersectionObserver(([entry]) => {
+                    if (entry.isIntersecting) {
+                        setVisible(true);
+                        if (ref.current) observer.unobserve(ref.current);
+                    }
+                }, options);
+
+                if (ref.current) {
+                    observer.observe(ref.current);
+                }
+
+                return () => {
+                    if (ref.current) observer.disconnect();
+                };
+            }, [ref, options]);
+
+            return [ref, visible];
+        };
+
+        // --- Componente Envoltorio para Animación ---
+        const Reveal = ({ children, delay = 0, className = "" }) => {
+            const [ref, visible] = useOnScreen({ threshold: 0.1 });
+            return (
+                <div
+                    ref={ref}
+                    style={{ transitionDelay: ${delay}ms }}
+                    className={`transition-all duration-1000 cubic-bezier(0.17, 0.55, 0.55, 1) transform ${
+                        visible ? "opacity-100 translate-y-0 filter-none" : "opacity-0 translate-y-12 blur-sm"
+                    } ${className}`}
+                >
+                    {children}
+                </div>
+            );
+        };
+
+        // --- LOGO "QUANTUM-CORE" (Maximalismo Tecnológico) ---
+        const Logo = () => (
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 140" width="220" height="70" className="filter drop-shadow-[0_0_12px_rgba(6,182,212,0.6)] overflow-visible">
+                <defs>
+                    <radialGradient id="core-gradient" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stopColor="#fff" />
+                        <stop offset="40%" stopColor="#22d3ee" />
+                        <stop offset="100%" stopColor="#0891b2" stopOpacity="0" />
+                    </radialGradient>
+                    
+                    <linearGradient id="gold-circuit" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#fde047" />
+                        <stop offset="100%" stopColor="#ca8a04" />
+                    </linearGradient>
+
+                    {/* Gradiente Rojo Neón para EFRAIN */}
+                    <linearGradient id="text-fire-red" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#ef4444" />
+                        <stop offset="50%" stopColor="#f87171" />
+                        <stop offset="100%" stopColor="#b91c1c" />
+                    </linearGradient>
+
+                    <linearGradient id="metal-plate" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stopColor="#334155" />
+                        <stop offset="50%" stopColor="#1e293b" />
+                        <stop offset="51%" stopColor="#0f172a" />
+                        <stop offset="100%" stopColor="#1e293b" />
+                    </linearGradient>
+
+                    <mask id="circuit-mask">
+                        <rect width="100%" height="100%" fill="white" />
+                        <circle cx="60" cy="70" r="28" fill="black" />
+                    </mask>
+                </defs>
+
+                <style>{`
+                    .spin-slow { animation: spin 10s linear infinite; transform-origin: 60px 70px; }
+                    .spin-fast { animation: spin 3s linear infinite reverse; transform-origin: 60px 70px; }
+                    .pulse-core { animation: pulse 2s ease-in-out infinite alternate; transform-origin: 60px 70px; }
+                    .blink-warning { animation: blink 1s steps(2, start) infinite; }
+                    .float-text { animation: float-y 4s ease-in-out infinite; }
+                    @keyframes spin { 100% { transform: rotate(360deg); } }
+                    @keyframes pulse { 0% { transform: scale(0.9); opacity: 0.8; } 100% { transform: scale(1.1); opacity: 1; } }
+                    @keyframes blink { to { opacity: 0; } }
+                    @keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+                `}</style>
+
+                <path d="M 40 20 L 380 20 L 395 35 L 395 105 L 380 120 L 40 120 L 15 95 L 15 45 Z" 
+                    fill="url(#metal-plate)" stroke="#475569" strokeWidth="2" />
+                
+                <rect x="90" y="25" width="290" height="90" fill="none" stroke="rgba(34,211,238,0.1)" strokeWidth="1" />
+                <path d="M 90 40 L 380 40 M 90 100 L 380 100" stroke="rgba(34,211,238,0.2)" strokeWidth="1" strokeDasharray="5 5" />
+
+                <g transform="translate(0, 0)">
+                    <circle cx="60" cy="70" r="38" fill="none" stroke="#22d3ee" strokeWidth="2" strokeDasharray="10 20" className="spin-slow" />
+                    <circle cx="60" cy="70" r="42" fill="none" stroke="rgba(34,211,238,0.3)" strokeWidth="1" />
+                    <path d="M 60 45 L 60 55 M 60 85 L 60 95 M 35 70 L 45 70 M 75 70 L 85 70" 
+                        stroke="#e879f9" strokeWidth="3" strokeLinecap="round" className="spin-fast" />
+                    <circle cx="60" cy="70" r="15" fill="url(#core-gradient)" className="pulse-core" />
+                    <circle cx="60" cy="70" r="4" fill="#0f172a" />
+                    <rect x="58" y="60" width="4" height="20" fill="#22d3ee" className="spin-slow" />
+                    <rect x="50" y="68" width="20" height="4" fill="#22d3ee" className="spin-slow" />
+                </g>
+
+                <g transform="translate(110, 0)">
+                    {/* Texto EFRAIN con Color Rojo Neón y Fuente Original */}
+                    <text x="0" y="65" fontSize="24" fontFamily="Impact, sans-serif" fill="url(#text-fire-red)" letterSpacing="1" className="float-text" style={{ textShadow: '2px 2px 0px rgba(185, 28, 28, 0.5)' }}>
+                        EFRAIN <tspan fill="url(#gold-circuit)">MADRIGAL</tspan>
+                    </text>
+                    <text x="2" y="90" fontSize="16" fontFamily="monospace" fill="#94a3b8" letterSpacing="6" fontWeight="bold">
+                        L O Z A N O
+                    </text>
+                    <rect x="0" y="32" width="140" height="12" fill="#0e7490" rx="2" />
+                    <text x="5" y="42" fontSize="9" fontFamily="monospace" fill="#bae6fd" fontWeight="bold">SYSTEMS ARCHITECT // lvl.99</text>
+                </g>
+
+                <rect x="370" y="30" width="10" height="10" fill="#ef4444" className="blink-warning" />
+                <rect x="370" y="45" width="10" height="10" fill="#eab308" className="blink-warning" style={{animationDelay: '0.3s'}} />
+                <rect x="370" y="60" width="10" height="10" fill="#22c55e" className="blink-warning" style={{animationDelay: '0.6s'}} />
+
+                <path d="M 60 110 L 60 130 L 120 130" fill="none" stroke="#e879f9" strokeWidth="2" />
+                <circle cx="120" cy="130" r="3" fill="#e879f9" />
+                
+                <text x="300" y="110" fontSize="7" fill="#64748b" textAnchor="end" fontFamily="monospace">SYS.ID: 8492-X</text>
+            </svg>
+        );
+
+        // --- Iconos ---
+        const MenuIcon = () => (<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>);
+        const XIcon = () => (<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>);
+        const ServerIcon = () => (<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>);
+        const ShieldIcon = () => (<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>);
+        const CodeIcon = () => (<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>);
+        const PenIcon = () => (<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>);
+        const FacebookIcon = () => (<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>);
+        const InstagramIcon = () => (<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>);
+        const MailIcon = () => (<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>);
+
+        // --- Componente Principal ---
+        function App() {
+            const [isMenuOpen, setIsMenuOpen] = useState(false);
+            const [activeSection, setActiveSection] = useState('home');
+            const [formStatus, setFormStatus] = useState('idle');
+
+            const handleFormSubmit = (e) => {
+                e.preventDefault();
+                setFormStatus('sending');
+                setTimeout(() => {
+                    setFormStatus('sent');
+                    setTimeout(() => setFormStatus('idle'), 3000);
+                }, 1500);
+            };
+
+            const scrollTo = (id) => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                    setActiveSection(id);
+                    setIsMenuOpen(false);
+                }
+            };
+
+            const navItems = [
+                { id: 'home', label: 'Inicio' },
+                { id: 'about', label: 'Sobre Mí' },
+                { id: 'certifications', label: 'Certificaciones' },
+                { id: 'philosophy', label: 'Filosofía UX' },
+                { id: 'contact', label: 'Contacto' }
+            ];
+
+            const bgImage = "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop";
+
+            return (
+                <div 
+                    className="min-h-screen flex flex-col text-slate-200 font-sans selection:bg-cyan-500/30 selection:text-cyan-100 bg-cover bg-center bg-no-repeat bg-fixed relative overflow-x-hidden bg-slate-900"
+                    style={{ backgroundImage: url(${bgImage}) }}
+                >
+                    <div className="absolute inset-0 bg-slate-900/90 z-0"></div>
+                    
+                    {/* --- Animaciones --- */}
+                    <style>{`
+                        @keyframes float {
+                            0% { transform: translateY(0px) rotate(0deg); }
+                            50% { transform: translateY(-20px) rotate(5deg); }
+                            100% { transform: translateY(0px) rotate(0deg); }
+                        }
+                        .animate-float { animation: float 6s ease-in-out infinite; }
+                        
+                        @keyframes shine {
+                            100% { left: 125%; }
+                        }
+                        .shine-effect { position: relative; overflow: hidden; }
+                        .shine-effect::after {
+                            content: '';
+                            position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+                            background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+                            transform: skewX(-25deg);
+                            animation: shine 4s infinite;
+                        }
+                    `}</style>
+
+                    <div className="relative z-10 flex flex-col min-h-screen">
+                        
+                        {/* --- NAV --- */}
+                        <nav className="fixed w-full bg-slate-900/80 backdrop-blur-md shadow-lg shadow-cyan-900/10 z-50 border-b border-slate-800 transition-all duration-300">
+                            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                                <div className="flex justify-between h-20 items-center">
+                                    <div className="flex-shrink-0 cursor-pointer transform hover:scale-105 transition-transform duration-300" onClick={() => scrollTo('home')}>
+                                        <Logo />
+                                    </div>
+                                    
+                                    <div className="hidden md:flex space-x-8">
+                                        {navItems.map((item, idx) => (
+                                            <button
+                                                key={item.id}
+                                                onClick={() => scrollTo(item.id)}
+                                                style={{ animationDelay: ${idx * 100}ms }}
+                                                className={${activeSection === item.id ? 'text-cyan-400 font-bold scale-105 drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]' : 'text-slate-400 hover:text-white'} px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 hover:-translate-y-1}
+                                            >
+                                                {item.label}
+                                            </button>
+                                        ))}
+                                    </div>
+
+                                    <div className="md:hidden flex items-center">
+                                        <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-slate-400 hover:text-cyan-400 p-2">
+                                            {isMenuOpen ? <XIcon /> : <MenuIcon />}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </nav>
+
+                        {/* --- HERO --- */}
+                        <section id="home" className="pt-32 pb-20 md:pt-48 md:pb-32 px-4 max-w-7xl mx-auto w-full text-center sm:text-left">
+                            <div className="grid md:grid-cols-2 gap-12 items-center">
+                                <div>
+                                    <Reveal delay={100}>
+                                        <p className="text-cyan-400 font-medium tracking-[0.2em] uppercase mb-4 drop-shadow-[0_0_5px_rgba(6,182,212,0.8)] animate-pulse">
+                                            Ingeniero en Sistemas Computacionales
+                                        </p>
+                                    </Reveal>
+                                    <Reveal delay={200}>
+                                        <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight tracking-tight">
+                                            Efrain <br/>
+                                            <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-fuchsia-500 filter drop-shadow-[0_0_10px_rgba(34,211,238,0.3)]">
+                                                Madrigal Lozano
+                                            </span>
+                                        </h1>
+                                    </Reveal>
+                                    <Reveal delay={300}>
+                                        <p className="text-lg text-slate-300 mb-8 max-w-lg leading-relaxed border-l-2 border-cyan-500/50 pl-4">
+                                            Construyendo soluciones tecnológicas robustas con un enfoque centrado en el usuario, la seguridad y la eficiencia escalable.
+                                        </p>
+                                    </Reveal>
+                                    <Reveal delay={400}>
+                                        <div className="flex flex-col sm:flex-row gap-4">
+                                            <button 
+                                                onClick={() => scrollTo('contact')}
+                                                className="shine-effect px-8 py-3 bg-gradient-to-r from-cyan-600 to-cyan-500 text-white font-bold rounded-lg hover:from-cyan-500 hover:to-cyan-400 transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] transform hover:-translate-y-1 active:scale-95 border border-cyan-400/30"
+                                            >
+                                                Contactar
+                                            </button>
+                                            <button 
+                                                onClick={() => scrollTo('certifications')}
+                                                className="px-8 py-3 bg-slate-900/50 backdrop-blur-sm text-slate-300 border border-slate-600 font-medium rounded-lg hover:bg-slate-800 hover:text-white hover:border-cyan-400 transition-all hover:shadow-[0_0_15px_rgba(34,211,238,0.2)] transform hover:-translate-y-1"
+                                            >
+                                                Ver Credenciales
+                                            </button>
+                                        </div>
+                                    </Reveal>
+                                </div>
+                                <div className="hidden md:flex justify-center relative animate-float">
+                                    <Reveal delay={500}>
+                                        <div className="relative w-80 h-80 rounded-full overflow-hidden border-4 border-cyan-500/30 shadow-[0_0_30px_rgba(34,211,238,0.3)] bg-slate-800">
+                                            {/* IMAGEN DE "INCÓGNITO" (Silueta Hacker) */}
+                                            <img 
+                                                src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?q=80&w=1000&auto=format&fit=crop" 
+                                                alt="Incognito Engineer" 
+                                                className="w-full h-full object-cover transform hover:scale-110 transition-transform duration-700 opacity-90 hover:opacity-100"
+                                            />
+                                            {/* Efecto de escaneo sobre la foto */}
+                                            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cyan-500/10 to-transparent animate-[scan_3s_infinite_linear] pointer-events-none"></div>
+                                            <div className="absolute inset-0 rounded-full border border-cyan-400/20 animate-ping pointer-events-none"></div>
+                                        </div>
+                                    </Reveal>
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* --- ABOUT --- */}
+                        <section id="about" className="py-20 relative">
+                            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                                <Reveal>
+                                    <div className="max-w-3xl mx-auto text-center mb-12">
+                                        <h2 className="text-3xl font-bold text-white mb-4">Perfil Profesional</h2>
+                                        <div className="w-24 h-1 bg-gradient-to-r from-transparent via-cyan-500 to-transparent mx-auto rounded-full"></div>
+                                    </div>
+                                </Reveal>
+                                <Reveal delay={200}>
+                                    <div className="max-w-4xl mx-auto bg-slate-800/30 backdrop-blur-md p-8 rounded-2xl border border-slate-700/50 hover:border-cyan-500/30 transition-colors duration-500">
+                                        <p className="text-lg text-slate-300 leading-relaxed text-justify sm:text-center">
+                                            Soy un ingeniero apasionado por la infraestructura digital y el desarrollo de software. 
+                                            Mi enfoque combina la lógica rigurosa de la ingeniería de sistemas con principios de diseño modernos. 
+                                            Entiendo que la tecnología no es solo código y cables, sino la herramienta que conecta las necesidades humanas con soluciones funcionales.
+                                        </p>
+                                    </div>
+                                </Reveal>
+                            </div>
+                        </section>
+
+                        {/* --- CERTIFICATIONS --- */}
+                        <section id="certifications" className="py-20 relative">
+                            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                                <Reveal>
+                                    <div className="max-w-3xl mx-auto text-center mb-16">
+                                        <h2 className="text-3xl font-bold text-white mb-4">Certificaciones Tecnológicas</h2>
+                                        <p className="text-slate-400">Avalado por líderes de la industria.</p>
+                                    </div>
+                                </Reveal>
+
+                                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                    {[
+                                        { title: 'Cisco', desc: 'Redes y Comunicación', icon: <ServerIcon />, colorBg: 'bg-cyan-900/20', colorStroke: 'text-cyan-400', shadow: 'shadow-cyan-500/20', hover: 'group-hover:text-cyan-300' },
+                                        { title: 'Microsoft', desc: 'Sistemas y Cloud', icon: <CodeIcon />, colorBg: 'bg-blue-900/20', colorStroke: 'text-blue-400', shadow: 'shadow-blue-500/20', hover: 'group-hover:text-blue-300' },
+                                        { title: 'Adobe', desc: 'Diseño Digital', icon: <PenIcon />, colorBg: 'bg-fuchsia-900/20', colorStroke: 'text-fuchsia-400', shadow: 'shadow-fuchsia-500/20', hover: 'group-hover:text-fuchsia-300' },
+                                        { title: 'ICC', desc: 'Estándares Internacionales', icon: <ShieldIcon />, colorBg: 'bg-emerald-900/20', colorStroke: 'text-emerald-400', shadow: 'shadow-emerald-500/20', hover: 'group-hover:text-emerald-300' }
+                                    ].map((cert, idx) => (
+                                        <Reveal key={idx} delay={idx * 150}>
+                                            <div className={bg-slate-800/60 backdrop-blur-md rounded-xl p-6 shadow-lg transition-all duration-500 border border-slate-700/50 hover:border-slate-500 group hover:-translate-y-2 hover:${cert.shadow} hover:bg-slate-800/90}>
+                                                <div className={w-14 h-14 ${cert.colorBg} rounded-lg flex items-center justify-center mb-4 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3 ${cert.colorStroke}}>
+                                                    {cert.icon}
+                                                </div>
+                                                <h3 className={text-xl font-bold text-white mb-2 transition-colors ${cert.hover}}>{cert.title}</h3>
+                                                <p className="text-slate-400 text-sm group-hover:text-slate-200 transition-colors">{cert.desc}</p>
+                                            </div>
+                                        </Reveal>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* --- PHILOSOPHY --- */}
+                        <section id="philosophy" className="py-20 relative overflow-hidden">
+                            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                                <div className="grid md:grid-cols-2 gap-12">
+                                    <div>
+                                        <Reveal>
+                                            <h2 className="text-3xl font-bold text-white mb-6">Metodología de Diseño</h2>
+                                            <p className="mb-6 leading-relaxed text-slate-300">
+                                                Este portafolio no es solo una presentación, es una demostración de principios de ingeniería y diseño aplicados:
+                                            </p>
+                                            <ul className="space-y-6">
+                                                {[
+                                                    { label: "Don Norman", desc: "Affordance, visibilidad y feedback." },
+                                                    { label: "Capas de Garrett", desc: "Estrategia hasta superficie UI." },
+                                                    { label: "Iconografía Pearce", desc: "Semiótica universal." }
+                                                ].map((item, i) => (
+                                                    <li key={i} className="flex items-start transform hover:translate-x-2 transition-transform duration-300">
+                                                        <span className="text-cyan-400 mr-3 mt-1 text-xl drop-shadow-[0_0_5px_rgba(6,182,212,0.6)]">✓</span>
+                                                        <span>
+                                                            <strong className="text-white block text-lg">{item.label}</strong>
+                                                            <span className="text-slate-400 text-sm">{item.desc}</span>
+                                                        </span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </Reveal>
+                                    </div>
+                                    <Reveal delay={200}>
+                                        <div className="bg-slate-800/60 backdrop-blur-md rounded-lg p-8 border border-slate-700/50 flex flex-col justify-center shadow-lg relative overflow-hidden group hover:shadow-2xl hover:shadow-fuchsia-900/20 transition-all duration-500">
+                                            <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-cyan-500/10 rounded-full blur-xl group-hover:bg-cyan-500/20 transition-all duration-700"></div>
+                                            <div className="absolute bottom-0 left-0 -mb-4 -ml-4 w-32 h-32 bg-fuchsia-500/10 rounded-full blur-2xl group-hover:bg-fuchsia-500/20 transition-all duration-700"></div>
+                                            <div className="space-y-4 relative">
+                                                <div className="h-2 bg-slate-700 rounded w-3/4 group-hover:bg-cyan-500/50 transition-colors duration-500"></div>
+                                                <div className="h-2 bg-slate-700 rounded w-1/2 group-hover:bg-fuchsia-500/50 transition-colors duration-500 delay-75"></div>
+                                                <div className="h-2 bg-slate-700 rounded w-5/6 group-hover:bg-purple-500/50 transition-colors duration-500 delay-150"></div>
+                                                <div className="pt-4 border-t border-slate-700 mt-4">
+                                                    <p className="text-sm italic text-slate-400 group-hover:text-slate-200 transition-colors">"El buen diseño es en realidad mucho más difícil de notar que el diseño pobre..."</p>
+                                                    <p className="text-xs text-cyan-400 mt-2">— Don Norman</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </Reveal>
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* --- CONTACT --- */}
+                        <section id="contact" className="py-20 bg-transparent relative">
+                            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                                <Reveal>
+                                    <div className="max-w-3xl mx-auto text-center mb-12">
+                                        <h2 className="text-3xl font-bold text-white mb-4">Contacto</h2>
+                                        <p className="text-slate-400">Hablemos sobre tu próximo proyecto.</p>
+                                    </div>
+                                </Reveal>
+                                
+                                <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                                    <Reveal delay={100} className="order-2 md:order-1">
+                                        <div className="space-y-8">
+                                            <div className="bg-slate-800/60 backdrop-blur-md p-6 rounded-lg border border-slate-700/50 shadow-lg hover:border-cyan-500/30 transition-all duration-300">
+                                                <h3 className="text-lg font-semibold text-white mb-4">Redes Sociales</h3>
+                                                <div className="space-y-4">
+                                                    <a href="https://facebook.com/Efrain Madrigal" target="_blank" rel="noreferrer" className="flex items-center text-slate-300 hover:text-cyan-400 transition-all group hover:translate-x-2">
+                                                        <div className="bg-slate-700 p-2 rounded-full shadow-sm mr-3 group-hover:shadow-cyan-500/50 group-hover:bg-slate-600 transition-all">
+                                                            <FacebookIcon />
+                                                        </div>
+                                                        <span>Efrain Madrigal</span>
+                                                    </a>
+                                                    <a href="https://www.instagram.com/eframl__?igsh=MXN3ZGFtN2wzYndtMw==" target="_blank" rel="noreferrer" className="flex items-center text-slate-300 hover:text-fuchsia-400 transition-all group hover:translate-x-2">
+                                                        <div className="bg-slate-700 p-2 rounded-full shadow-sm mr-3 group-hover:shadow-fuchsia-500/50 group-hover:bg-slate-600 transition-all">
+                                                            <InstagramIcon />
+                                                        </div>
+                                                        <span>eframl__</span>
+                                                    </a>
+                                                    <a href="mailto:madrigallozanoefrain@gmail.com" className="flex items-center text-slate-300 hover:text-cyan-400 transition-all group hover:translate-x-2">
+                                                        <div className="bg-slate-700 p-2 rounded-full shadow-sm mr-3 group-hover:shadow-cyan-500/50 group-hover:bg-slate-600 transition-all">
+                                                            <MailIcon />
+                                                        </div>
+                                                        <span className="text-sm sm:text-base break-all">madrigallozanoefrain@gmail.com</span>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </Reveal>
+
+                                    <Reveal delay={200} className="order-1 md:order-2">
+                                        <form onSubmit={handleFormSubmit} className="space-y-4">
+                                            <div>
+                                                <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-1">Nombre</label>
+                                                <input type="text" id="name" required className="w-full px-4 py-2 bg-slate-800/80 border border-slate-700 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition-all text-white placeholder-slate-500 focus:bg-slate-800" placeholder="Tu nombre" />
+                                            </div>
+                                            <div>
+                                                <label htmlFor="email" className="block text-sm font-medium text-slate-300 mb-1">Email</label>
+                                                <input type="email" id="email" required className="w-full px-4 py-2 bg-slate-800/80 border border-slate-700 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition-all text-white placeholder-slate-500 focus:bg-slate-800" placeholder="tu@email.com" />
+                                            </div>
+                                            <div>
+                                                <label htmlFor="message" className="block text-sm font-medium text-slate-300 mb-1">Mensaje</label>
+                                                <textarea id="message" rows="4" required className="w-full px-4 py-2 bg-slate-800/80 border border-slate-700 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition-all text-white placeholder-slate-500 focus:bg-slate-800" placeholder="¿En qué puedo ayudarte?"></textarea>
+                                            </div>
+                                            <button 
+                                                type="submit" 
+                                                disabled={formStatus !== 'idle'}
+                                                className={`w-full py-3 rounded-lg font-medium text-white transition-all flex justify-center items-center shadow-lg transform active:scale-95 duration-200 ${
+                                                    formStatus === 'idle' ? 'bg-gradient-to-r from-cyan-600 to-cyan-500 hover:from-cyan-700 hover:to-cyan-600 shadow-cyan-500/20 hover:shadow-cyan-500/40 border border-cyan-500/50' : 
+                                                    formStatus === 'sending' ? 'bg-slate-700 cursor-wait border border-slate-600' : 
+                                                    'bg-emerald-600 border border-emerald-500 shadow-emerald-500/20'
+                                                }`}
+                                            >
+                                                {formStatus === 'idle' && 'Enviar Mensaje'}
+                                                {formStatus === 'sending' && 'Enviando...'}
+                                                {formStatus === 'sent' && '¡Mensaje Enviado!'}
+                                            </button>
+                                        </form>
+                                    </Reveal>
+                                </div>
+                            </div>
+                        </section>
+
+                        <footer className="bg-slate-900/80 backdrop-blur-md border-t border-slate-800 py-8 mt-auto">
+                            <div className="max-w-7xl mx-auto px-4 text-center">
+                                <p className="text-slate-500 text-sm">
+                                    © {new Date().getFullYear()} Efrain Madrigal Lozano. Diseño basado en principios de Norman & Garrett.
+                                </p>
+                            </div>
+                        </footer>
+                    </div>
+                </div>
+            );
+        }
+
+        // --- Renderizado de la Aplicación ---
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
